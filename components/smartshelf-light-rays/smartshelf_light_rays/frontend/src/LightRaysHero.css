@@ -1,0 +1,242 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--st-font, Inter, "Segoe UI", sans-serif);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.react-root {
+  width: 100%;
+  height: 100%;
+}
+
+.ray-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  padding: 30px 34px;
+  overflow: hidden;
+  color: #f2faf5;
+  background: radial-gradient(ellipse at 74% 4%, #176b4c 0%, transparent 42%),
+              linear-gradient(112deg, #0c3022 0%, #0b4831 62%, #0c6543 100%);
+  border: 1px solid #2b7953;
+  border-radius: 24px;
+  box-shadow: 0 16px 38px #0b302014;
+}
+
+.light-rays-root {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.68;
+}
+
+.ray-hero-glow {
+  position: absolute;
+  z-index: 1;
+  top: -180px;
+  right: 12%;
+  width: 340px;
+  height: 340px;
+  background: #53d99a2b;
+  border-radius: 50%;
+  filter: blur(36px);
+  pointer-events: none;
+}
+
+.ray-hero-copy {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 60%;
+  min-width: 0;
+}
+
+.ray-hero-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.ray-live-label,
+.ray-context-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.ray-live-label {
+  color: #f4fff8;
+  background: #087b50;
+  border: 1px solid #55c88f;
+}
+
+.ray-live-label i {
+  width: 7px;
+  height: 7px;
+  background: #a8f1c6;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #a8f1c629;
+}
+
+.ray-context-label {
+  color: #c4e3d0;
+  background: #ffffff0e;
+  border: 1px solid #ffffff22;
+}
+
+.ray-hero h2 {
+  margin: 17px 0 10px;
+  color: #f4faf5;
+  font-size: clamp(30px, 4vw, 47px);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+}
+
+.ray-hero p {
+  max-width: 560px;
+  margin: 0;
+  color: #d0e8d8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ray-hero-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.ray-hero-metric {
+  display: grid;
+  gap: 3px;
+  min-width: 150px;
+  padding: 10px 13px;
+  background: #ffffff12;
+  border: 1px solid #ffffff2b;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.ray-hero-metric small {
+  color: #bfdfcc;
+  font-size: 10px;
+}
+
+.ray-hero-metric strong {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.ray-hero-art {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  flex: 0 0 min(34%, 300px);
+  min-height: 225px;
+  place-items: center;
+  overflow: visible;
+  background: radial-gradient(circle at 52% 45%, #266348 0%, #174632 58%, #123728 100%);
+  border-radius: 48% 52% 43% 57% / 50% 41% 59% 50%;
+}
+
+.ray-hero-orbit {
+  position: absolute;
+  inset: 7%;
+  border: 1px solid #c2f7d433;
+  border-radius: 50%;
+}
+
+.ray-hero-illustration {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 78%;
+  max-width: 250px;
+  height: auto;
+  filter: drop-shadow(0 14px 13px #061d1370);
+}
+
+.ray-hero-sticker {
+  position: absolute;
+  z-index: 3;
+  right: -9px;
+  bottom: 12px;
+  display: grid;
+  gap: 3px;
+  padding: 10px 13px;
+  background: #f6fbf7;
+  border: 1px solid #d5e8db;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px #061d1340;
+}
+
+.ray-hero-sticker small {
+  color: #087b50;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.ray-hero-sticker strong {
+  color: #17372a;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+@media (max-width: 760px) {
+  .ray-hero {
+    min-height: 300px;
+    padding: 24px;
+  }
+
+  .ray-hero-art {
+    flex-basis: 29%;
+    min-height: 190px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ray-hero {
+    min-height: 285px;
+    padding: 21px;
+    border-radius: 19px;
+  }
+
+  .ray-hero h2 {
+    font-size: 31px;
+  }
+
+  .ray-hero-art,
+  .ray-context-label {
+    display: none;
+  }
+
+  .ray-hero-metric {
+    min-width: 125px;
+  }
+}

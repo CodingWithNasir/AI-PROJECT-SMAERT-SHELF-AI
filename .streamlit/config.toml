@@ -1,0 +1,25 @@
+[theme]
+primaryColor = "#087B50"
+backgroundColor = "#F6F9F7"
+secondaryBackgroundColor = "#EDF3EF"
+textColor = "#17372A"
+linkColor = "#087B50"
+borderColor = "#DCE7DF"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap"
+baseRadius = "12px"
+buttonRadius = "10px"
+chartCategoricalColors = ["#087B50", "#D39A36", "#D9665C", "#4B83B8", "#6E9D78"]
+
+[theme.sidebar]
+backgroundColor = "#103528"
+secondaryBackgroundColor = "#174330"
+textColor = "#E8F3EB"
+codeBackgroundColor = "#174330"
+codeTextColor = "#E8F3EB"
+borderColor = "#2C5B42"
+primaryColor = "#2BB47B"
+linkColor = "#8DE3B5"
+
+[server]
+maxUploadSize = 10

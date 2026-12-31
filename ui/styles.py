@@ -1,0 +1,27 @@
+"""Apply the SmartShelf visual system to the Streamlit application."""
+
+from pathlib import Path
+
+import streamlit as st
+
+
+def apply_styles(dark=False, motion=True):
+    """Load the local stylesheet and choose the interface palette."""
+    css = Path(__file__).with_name("dashboard.css").read_text(encoding="utf-8")
+    palette = ("--bg:#0c1511;--surface:#15231b;--soft:#203329;--ink:#edf6ef;"
+               "--muted:#b2c6b8;--line:#354b3d;--accent:#6ce1ac;--accent-strong:#91ebbe;"
+               "--sidebar-bg:#101f17;--sidebar-soft:#20392a;--sidebar-ink:#edf6ef;"
+               "--sidebar-muted:#abc4b2;--sidebar-line:#304738;"
+               "--hero-bg:#172e20;--hero-ink:#edf6ef;--hero-muted:#b9cebf;"
+               "--hero-card:#203629;--hero-art-bg:radial-gradient(circle at 52% 45%,#28583a 0,#1b402b 55%,#142e20 100%);"
+               "--shadow:0 8px 28px #0005;" if dark else
+               "--bg:#f5f8f6;--surface:#ffffff;--soft:#edf4ef;--ink:#17372a;"
+               "--muted:#607468;--line:#dce8df;--accent:#087b50;--accent-strong:#0a8d5e;"
+               "--sidebar-bg:#103528;--sidebar-soft:#1b4b36;--sidebar-ink:#e8f3eb;"
+               "--sidebar-muted:#a9c4b4;--sidebar-line:#2c5b42;"
+               "--hero-bg:#eaf4ed;--hero-ink:#17372a;--hero-muted:#526e5f;"
+               "--hero-card:#ffffff;--hero-art-bg:radial-gradient(circle at 52% 45%,#d6f0df 0,#b9e1c8 50%,#7dbb95 100%);"
+               "--shadow:0 7px 22px #173e250d;")
+    reduced = "" if motion else "*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}"
+    scheme = "dark" if dark else "light"
+    st.html(f"<style>:root{{color-scheme:{scheme};{palette}}}{css}{reduced}</style>")
