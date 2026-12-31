@@ -1,0 +1,80 @@
+/* Shared atmosphere for every workspace page. Layers never receive input. */
+:root {
+  --air-base: #f5fbf6;
+  --air-mint: #a9dfbf;
+  --air-sage: #c9dfb5;
+  --air-lime: #ddebab;
+  --air-ink: #328563;
+  --air-leaf: #438e67;
+  --air-x: 0px;
+  --air-y: 0px;
+  --air-scroll: 0px;
+}
+.stApp, [data-testid="stAppViewContainer"] { background: var(--air-base); }
+[data-testid="stMain"] {
+  position: relative;
+  isolation: isolate;
+  clip-path: inset(0);
+  background: var(--air-base);
+  animation: none;
+}
+[data-testid="stMain"]::before,
+[data-testid="stMain"]::after {
+  content: "";
+  position: fixed;
+  inset: -8%;
+  pointer-events: none;
+  z-index: 0;
+}
+[data-testid="stMain"]::before {
+  background:
+    radial-gradient(ellipse at 18% 22%, var(--air-mint), transparent 43%),
+    radial-gradient(ellipse at 85% 12%, var(--air-lime), transparent 40%),
+    radial-gradient(ellipse at 76% 83%, var(--air-sage), transparent 46%),
+    radial-gradient(ellipse at 13% 93%, var(--air-mint), transparent 39%);
+  opacity: .43;
+  animation: shelf-air-mesh 32s ease-in-out infinite alternate;
+}
+[data-testid="stMain"]::after {
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 500'%3E%3Cg fill='%235ba878' fill-opacity='.09' stroke='%23438e67' stroke-opacity='.19' stroke-width='1.2'%3E%3Cpath d='M600 470 C510 375 515 250 580 135 C568 265 650 340 600 470Z'/%3E%3Cpath d='M600 470 Q552 323 580 135' fill='none'/%3E%3Cpath d='M600 470 C465 453 448 377 420 322 C504 345 561 386 600 470Z'/%3E%3Cpath d='M600 470 Q510 394 420 322' fill='none'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 12% 17%, var(--air-ink) 1.5px, transparent 2px),
+    radial-gradient(circle at 72% 31%, var(--air-ink) 2px, transparent 2.5px),
+    radial-gradient(circle at 42% 81%, var(--air-ink) 1.5px, transparent 2px),
+    radial-gradient(circle at 91% 68%, var(--air-ink) 1px, transparent 2px);
+  background-size: min(55vw, 600px) auto, 180px 210px, 260px 240px, 215px 190px, 310px 270px;
+  background-repeat: no-repeat, repeat, repeat, repeat, repeat;
+  background-position: right bottom, 0 0, 0 0, 0 0, 0 0;
+  opacity: .23;
+  animation: shelf-air-drift 42s ease-in-out infinite alternate;
+}
+[data-testid="stMainBlockContainer"] { position: relative; z-index: 1; }
+@keyframes shelf-air-mesh {
+  0% { transform: translate3d(var(--air-x), calc(var(--air-y) + var(--air-scroll)), 0) scale(1); opacity: .40; }
+  50% { opacity: .50; }
+  100% { transform: translate3d(calc(var(--air-x) + 2%), calc(var(--air-y) + var(--air-scroll) - 2%), 0) scale(1.07); opacity: .43; }
+}
+@keyframes shelf-air-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(9px, -12px, 0); }
+}
+/* A small network motif beside the dashboard overview heading. */
+.shelf-data-heading {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 54'%3E%3Cg fill='none' stroke='%23328563' stroke-opacity='.38'%3E%3Cpath d='M8 38 L35 13 L63 32 L87 8 L112 27 L142 13 M35 13 L40 46 L63 32 L92 46 L112 27 L138 44 M87 8 L92 46'/%3E%3C/g%3E%3Cg fill='%23328563' fill-opacity='.52'%3E%3Ccircle cx='8' cy='38' r='2'/%3E%3Ccircle cx='35' cy='13' r='3'/%3E%3Ccircle cx='40' cy='46' r='2'/%3E%3Ccircle cx='63' cy='32' r='3'/%3E%3Ccircle cx='87' cy='8' r='2'/%3E%3Ccircle cx='92' cy='46' r='2'/%3E%3Ccircle cx='112' cy='27' r='3'/%3E%3Ccircle cx='142' cy='13' r='2'/%3E%3Ccircle cx='138' cy='44' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 135px 48px;
+}
+html[data-shelf-paused="true"] *, html[data-shelf-paused="true"] *::before,
+html[data-shelf-paused="true"] *::after { animation-play-state: paused !important; }
+@media (max-width: 600px) {
+  .shelf-data-heading { background-image: none; }
+  [data-testid="stMain"]::after { opacity: .14; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  [data-testid="stMain"]::before, [data-testid="stMain"]::after {
+    animation: none !important;
+    transform: none !important;
+  }
+}

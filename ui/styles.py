@@ -22,6 +22,13 @@ def apply_styles(dark=False, motion=True):
                "--hero-bg:#eaf4ed;--hero-ink:#17372a;--hero-muted:#526e5f;"
                "--hero-card:#ffffff;--hero-art-bg:radial-gradient(circle at 52% 45%,#d6f0df 0,#b9e1c8 50%,#7dbb95 100%);"
                "--shadow:0 7px 22px #173e250d;")
+    atmosphere = Path(__file__).with_name("atmosphere.css").read_text(encoding="utf-8")
     reduced = "" if motion else "*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}"
     scheme = "dark" if dark else "light"
-    st.html(f"<style>:root{{color-scheme:{scheme};{palette}}}{css}{reduced}</style>")
+    air_dark = (":root{--air-base:#101d17;--air-mint:#265d43;--air-sage:#354c35;"
+                "--air-lime:#39492c;--air-ink:#77ba94;--air-leaf:#77ba94;}"
+                if dark else "")
+    st.html(f"<style>:root{{color-scheme:{scheme};{palette}}}{css}{atmosphere}{air_dark}{reduced}</style>")
+    script = Path(__file__).with_name("atmosphere.js").read_text(encoding="utf-8")
+    st.html(f"<script>window.smartShelfMotionEnabled = {str(bool(motion)).lower()};\n{script}</script>",
+            unsafe_allow_javascript=True)
