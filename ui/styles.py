@@ -5,6 +5,25 @@ from pathlib import Path
 import streamlit as st
 
 
+_ATMOSPHERE = st.components.v2.component(
+    "smartshelf_workspace_atmosphere",
+    js="""
+export default function(component) {
+  const { data } = component;
+  let sheet = document.getElementById("smartshelf-workspace-styles");
+  if (!sheet) {
+    sheet = document.createElement("style");
+    sheet.id = "smartshelf-workspace-styles";
+    document.head.appendChild(sheet);
+  }
+  if (sheet.textContent !== data.css) sheet.textContent = data.css;
+  window.smartShelfMotionEnabled = data.motion;
+  """ + (Path(__file__).with_name("atmosphere.js").read_text(encoding="utf-8")) + """
+}
+""",
+)
+
+
 def apply_styles(dark=False, motion=True):
     """Load the local stylesheet and choose the interface palette."""
     css = Path(__file__).with_name("dashboard.css").read_text(encoding="utf-8")
@@ -28,9 +47,7 @@ def apply_styles(dark=False, motion=True):
     air_dark = (":root{--air-base:#101d17;--air-mint:#265d43;--air-sage:#354c35;"
                 "--air-lime:#39492c;--air-ink:#77ba94;--air-leaf:#77ba94;}"
                 if dark else "")
-    # Markdown places the stylesheet in the app document, including on Cloud.
-    st.markdown(f"<style>:root{{color-scheme:{scheme};{palette}}}{css}{atmosphere}{air_dark}{reduced}</style>",
-                unsafe_allow_html=True)
-    script = Path(__file__).with_name("atmosphere.js").read_text(encoding="utf-8")
-    st.html(f"<script>window.smartShelfMotionEnabled = {str(bool(motion)).lower()};\n{script}</script>",
-            unsafe_allow_javascript=True)
+    _ATMOSPHERE(data={
+        "css": f":root{{color-scheme:{scheme};{palette}}}{css}{atmosphere}{air_dark}{reduced}",
+        "motion": bool(motion),
+    }, key="workspace-atmosphere")
