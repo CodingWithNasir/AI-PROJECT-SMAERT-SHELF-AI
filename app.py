@@ -49,7 +49,8 @@ def main():
             assistant_page()
         elif page == "Dataset Hub":
             if api.embedded():
-                st.info("Kaggle downloads and dataset preparation are available in the local SmartShelf installation.")
+                from ui.cloud_dataset_view import cloud_dataset_page
+                cloud_dataset_page()
             else:
                 from ui.dataset_view import dataset_page
                 dataset_page()

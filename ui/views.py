@@ -255,6 +255,9 @@ def result_panel(freshness, fruit, dark, preview=None):
         st.markdown("#### Recommended action")
         st.info(get_storage_recommendation(freshness["label"]))
         st.write(fruit_storage_tip(fruit["label"]))
+        from ui.reference_gallery import reference_image
+        with st.expander("Reference picture for the predicted fruit", expanded=True):
+            reference_image(fruit["label"])
         st.caption("Image based predictions are estimates, not food-safety certification. Inspect the fruit before use.")
         report = {"generated_at": datetime.now(timezone.utc).isoformat(), "fruit": fruit,
                   "freshness": freshness, "recommendation": get_storage_recommendation(freshness["label"]),
@@ -265,7 +268,19 @@ def result_panel(freshness, fruit, dark, preview=None):
 
 def detection(dark):
     """Validate an upload, run both models and persist an explicitly requested scan."""
-    page_header("Freshness Detection", "Upload one apple, banana or orange to run the trained models.", "AI SCANNER")
+    from ui.reference_gallery import category_picker, reference_image
+
+    page_header("Freshness Detection", "Upload your desired fruit's picture.", "AI SCANNER")
+    names = api.get_json("/v1/catalog")["items"]
+    fruits = [name for name in names if name in
+              ("apple", "banana", "orange", "grape", "pineapple", "strawberry",
+               "watermelon", "kiwi", "mango", "pear")]
+    mode = st.radio("Scan mode", ["Fruit identification", "Freshness assessment"], horizontal=True)
+    choices = fruits if mode == "Fruit identification" else ["apple", "banana", "orange"]
+    with st.expander("Fruit reference pictures", expanded=True):
+        category_picker(choices, "scanner_reference_" + mode)
+    if mode == "Freshness assessment":
+        st.caption("Freshness models currently support apple, banana and orange.")
     with st.container(border=True):
         st.markdown("#### Image input")
         st.caption("Drag and drop a JPG, JPEG or PNG · maximum 10 MB")
@@ -285,17 +300,34 @@ def detection(dark):
         with left, st.container(key="scanner_preview"):
             st.image(preview, caption="Image preview", width="stretch")
         with right:
-            if st.button("Analyze Freshness", type="primary"):
+            if st.button("Identify fruit" if mode == "Fruit identification" else "Analyze Freshness", type="primary"):
                 with st.spinner("Analyzing fruit and freshness…"):
                     try:
-                        response = api.predict("freshness", upload.name, content, save=True)
-                        freshness, fruit = response["freshness"], response["fruit"]
-                        st.session_state.last_scan = (digest, freshness, fruit)
-                        st.toast("Scan saved to history")
+                        if mode == "Fruit identification":
+                            item = api.predict("catalog", upload.name, content)["item"]
+                            st.session_state.last_identity = (digest, item)
+                        else:
+                            response = api.predict("freshness", upload.name, content, save=True)
+                            freshness, fruit = response["freshness"], response["fruit"]
+                            st.session_state.last_scan = (digest, freshness, fruit)
+                            st.toast("Scan saved to history")
                     except (ValueError, RuntimeError) as exc:
                         st.error(f"Analysis could not complete: {exc}")
+    identity = st.session_state.get("last_identity")
+    if mode == "Fruit identification" and identity and identity[0] == digest:
+        item = identity[1]
+        picture, details = st.columns(2)
+        reference_image(item["label"], picture)
+        details.subheader(display_label(item["label"]))
+        details.write(f'Model score: {item["confidence"]:.1%}')
+        details.caption("Identification only. A reference picture is shown for the predicted category.")
+        if item["label"] not in fruits:
+            details.warning("The catalog ranked a non-fruit item highest. Try a clearer photo of one fruit.")
+        if st.button("Save identification"):
+            api.predict("catalog", upload.name, content, save=True)
+            st.toast("Identification saved")
     last = st.session_state.get("last_scan")
-    if last and last[0] == digest:
+    if mode == "Freshness assessment" and last and last[0] == digest:
         result_panel(last[1], last[2], dark, preview)
 
 
@@ -417,7 +449,7 @@ def model_page(reports, matrix):
     if reports["catalog"]:
         catalog = reports["catalog"]["test"]
         st.metric("Food catalog test accuracy", f'{catalog["accuracy"]:.2%}')
-        st.caption(f'Catalog evaluation uses {catalog["count"]} images across 12 classes. The small sample limits reliability.')
+        st.caption(f'Catalog evaluation uses {catalog["count"]} images. The small sample limits reliability.')
     st.caption("The original freshness and fruit models used 377 training, 80 validation and 80 test images. The current compact collection has 15 images per item. Related photos may occur across splits. Confidence is not calibrated for food safety.")
     st.write("Freshness training used a frozen backbone followed by fine tuning. The fruit classifier trained a separate head on the saved backbone.")
 

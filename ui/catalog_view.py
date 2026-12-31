@@ -13,29 +13,20 @@ from src.utils import display_label
 from ui.views import navigate, page_header
 
 GROUPS = {
-    "Fruit": ("apple", "banana", "orange", "grape", "pineapple", "strawberry", "watermelon"),
+    "Fruit": ("apple", "banana", "orange", "grape", "pineapple", "strawberry", "watermelon", "kiwi", "mango", "pear"),
     "Food": ("carrot", "cookie", "cake", "salad"),
     "Liquid": ("juice",),
 }
 
 
 def gallery(names):
-    """Browse examples from the included dataset without copying images."""
+    """Show attributed category pictures in both local and cloud deployments."""
+    from ui.reference_gallery import reference_image
     with st.expander("Explore the food collection", expanded=False):
         group = st.radio("Collection", ["All", *GROUPS], horizontal=True)
         choices = names if group == "All" else [name for name in names if name in GROUPS[group]]
         item = st.selectbox("Browse an item", choices, format_func=display_label)
-        if item in FRESHNESS_SUPPORTED:
-            folders = [ROOT / "data/raw" / split / label for split in ("train", "val", "test")
-                       for label in ("fresh", "slightly_spoiled", "spoiled")]
-            images = sorted(p for folder in folders for p in folder.glob("*")
-                            if p.name.split("_")[0].lower() == item and p.is_file())
-        else:
-            images = sorted((ROOT / "data/catalog").glob(f"*/{item}/*.jpg"))
-        st.caption(f"{len(images)} reference images in the local collection")
-        if images:
-            for column, image in zip(st.columns(3), images[:3]):
-                column.image(str(image), width="stretch")
+        reference_image(item)
 
 
 def catalog_page(names):
@@ -45,8 +36,7 @@ def catalog_page(names):
         return
     st.html(f'<div class="shelf-lab-banner"><span>CATALOG VISION</span><strong>{len(names)} supported items</strong>'
             '<small>Fruit, food and juice identification</small></div>')
-    if not api.embedded():
-        gallery(names)
+    gallery(names)
     with st.container(border=True):
         st.markdown("#### Identify an item")
         upload = st.file_uploader("Upload one food or drink image", type=["jpg", "jpeg", "png"], key="catalog_upload")

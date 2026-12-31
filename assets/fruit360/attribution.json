@@ -1,0 +1,190 @@
+{
+  "dataset": "Fruits-360",
+  "authors": "Horea Muresan and Mihai Oltean",
+  "source": "https://github.com/Horea94/Fruit-Images-Dataset",
+  "kaggle": "https://www.kaggle.com/datasets/moltean/fruits",
+  "license": "MIT (publisher repository license)",
+  "samples": [
+    {
+      "file": "data/catalog/train/kiwi/r_197_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/r_197_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/kiwi/151_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/151_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/kiwi/110_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/110_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/kiwi/r_243_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/r_243_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/kiwi/226_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/226_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/kiwi/212_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/212_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/kiwi/202_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/202_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/kiwi/164_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/164_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/kiwi/r_241_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/r_241_100.jpg"
+    },
+    {
+      "file": "data/catalog/val/kiwi/147_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/147_100.jpg"
+    },
+    {
+      "file": "data/catalog/val/kiwi/r_213_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/r_213_100.jpg"
+    },
+    {
+      "file": "data/catalog/val/kiwi/r_312_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/r_312_100.jpg"
+    },
+    {
+      "file": "data/catalog/test/kiwi/r_153_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/r_153_100.jpg"
+    },
+    {
+      "file": "data/catalog/test/kiwi/13_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/13_100.jpg"
+    },
+    {
+      "file": "data/catalog/test/kiwi/r_174_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/r_174_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/mango/r_177_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/r_177_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/mango/187_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/187_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/mango/112_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/112_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/mango/r_281_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/r_281_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/mango/266_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/266_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/mango/249_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/249_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/mango/239_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/239_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/mango/19_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/19_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/mango/r_27_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/r_27_100.jpg"
+    },
+    {
+      "file": "data/catalog/val/mango/17_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/17_100.jpg"
+    },
+    {
+      "file": "data/catalog/val/mango/r_194_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/r_194_100.jpg"
+    },
+    {
+      "file": "data/catalog/val/mango/r_58_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/r_58_100.jpg"
+    },
+    {
+      "file": "data/catalog/test/mango/r_130_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/r_130_100.jpg"
+    },
+    {
+      "file": "data/catalog/test/mango/172_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/172_100.jpg"
+    },
+    {
+      "file": "data/catalog/test/mango/r_153_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/r_153_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/pear/r_173_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/r_173_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/pear/151_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/151_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/pear/110_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/110_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/pear/r_21_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/r_21_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/pear/226_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/226_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/pear/212_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/212_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/pear/202_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/202_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/pear/164_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/164_100.jpg"
+    },
+    {
+      "file": "data/catalog/train/pear/r_218_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/r_218_100.jpg"
+    },
+    {
+      "file": "data/catalog/val/pear/147_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/147_100.jpg"
+    },
+    {
+      "file": "data/catalog/val/pear/r_190_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/r_190_100.jpg"
+    },
+    {
+      "file": "data/catalog/val/pear/r_28_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/r_28_100.jpg"
+    },
+    {
+      "file": "data/catalog/test/pear/r_12_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/r_12_100.jpg"
+    },
+    {
+      "file": "data/catalog/test/pear/13_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/13_100.jpg"
+    },
+    {
+      "file": "data/catalog/test/pear/r_150_100.jpg",
+      "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/r_150_100.jpg"
+    }
+  ],
+  "changes": "Selected 15 images per class; split for a demonstration model."
+}

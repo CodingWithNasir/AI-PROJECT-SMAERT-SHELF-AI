@@ -1,0 +1,71 @@
+{
+  "apple": {
+    "source": "https://github.com/zijianchen98/Fruit-freshness-detection-dataset",
+    "credit": "Fruit Freshness Detection Dataset; Apache-2.0"
+  },
+  "banana": {
+    "source": "https://github.com/zijianchen98/Fruit-freshness-detection-dataset",
+    "credit": "Fruit Freshness Detection Dataset; Apache-2.0"
+  },
+  "orange": {
+    "source": "https://github.com/zijianchen98/Fruit-freshness-detection-dataset",
+    "credit": "Fruit Freshness Detection Dataset; Apache-2.0"
+  },
+  "grape": {
+    "source": "https://www.flickr.com/photos/stoneysteiner/20091422233",
+    "credit": "Urs Steiner",
+    "license": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "pineapple": {
+    "source": "https://www.flickr.com/photos/mskogly/65095223",
+    "credit": "Morten Skogly",
+    "license": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "strawberry": {
+    "source": "https://www.flickr.com/photos/smithwithclass/6839167937",
+    "credit": "Brian Smith",
+    "license": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "watermelon": {
+    "source": "https://www.flickr.com/photos/usaghumphreys/9671407798",
+    "credit": "USAG- Humphreys",
+    "license": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "carrot": {
+    "source": "https://www.flickr.com/photos/twisted-string/7377297134",
+    "credit": "twistedstringknits",
+    "license": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "cookie": {
+    "source": "https://www.flickr.com/photos/75001512@N00/6137627417",
+    "credit": "Joel Kramer",
+    "license": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "cake": {
+    "source": "https://www.flickr.com/photos/calgaryreviews/6674880811",
+    "credit": "Calgary Reviews",
+    "license": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "salad": {
+    "source": "https://www.flickr.com/photos/nseika/7359911438",
+    "credit": "Seika",
+    "license": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "juice": {
+    "source": "https://www.flickr.com/photos/byebyeempire/8352423664",
+    "credit": "Brian Pennington",
+    "license": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "kiwi": {
+    "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Kiwi/110_100.jpg",
+    "credit": "Fruits-360, Horea Muresan and Mihai Oltean; MIT"
+  },
+  "mango": {
+    "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Mango/112_100.jpg",
+    "credit": "Fruits-360, Horea Muresan and Mihai Oltean; MIT"
+  },
+  "pear": {
+    "source": "https://github.com/Horea94/Fruit-Images-Dataset/blob/master/Training/Pear/110_100.jpg",
+    "credit": "Fruits-360, Horea Muresan and Mihai Oltean; MIT"
+  }
+}
