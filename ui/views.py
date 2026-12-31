@@ -13,14 +13,15 @@ from src import api_client as api
 from src.analytics import display_time, scans_frame
 from src.config import ROOT
 from src.api_client import clear_scans, delete_scan
-from src.recommendations import get_confidence_level, get_storage_recommendation
+from src.recommendations import fruit_storage_tip, get_confidence_level, get_storage_recommendation
 from src.uploads import preview_image, validate_image_file
 from src.utils import display_label
 from ui.light_rays import light_rays_hero
 from ui.visuals import confidence_chart, freshness_chart, fruit_chart, prediction_chart, trend_chart
 
 PAGES = ("Dashboard", "Freshness Detection", "Scan History", "Analytics", "Food Waste Insights",
-         "AI Model Information", "About Project", "Settings", "Food & Drink Lab", "Shelf Assistant", "Dataset Hub")
+         "AI Model Information", "About Project", "Settings", "Food & Drink Lab", "Shelf Assistant", "Dataset Hub",
+         "Smart Inventory", "Notifications")
 ICONS = {
     "Dashboard": "dashboard",
     "Freshness Detection": "center_focus_strong",
@@ -33,10 +34,12 @@ ICONS = {
     "Food & Drink Lab": "category",
     "Shelf Assistant": "auto_awesome",
     "Dataset Hub": "database",
+    "Smart Inventory": "inventory_2",
+    "Notifications": "notifications",
 }
 NAV_GROUPS = (
     ("WORKSPACE", ("Dashboard", "Freshness Detection", "Food & Drink Lab")),
-    ("YOUR DATA", ("Scan History", "Analytics", "Food Waste Insights")),
+    ("YOUR DATA", ("Smart Inventory", "Scan History", "Analytics", "Food Waste Insights", "Notifications")),
     ("INTELLIGENCE", ("AI Model Information", "Shelf Assistant", "Dataset Hub")),
     ("PROJECT", ("About Project", "Settings")),
 )
@@ -49,7 +52,7 @@ def navigate(page):
     st.session_state.active_page = page
 
 
-def sidebar():
+def sidebar(unread=0):
     """Render grouped workspace navigation and appearance controls."""
     if "active_page" not in st.session_state:
         previous_page = st.session_state.get("navigation", "Dashboard")
@@ -62,7 +65,8 @@ def sidebar():
         for group, pages in NAV_GROUPS:
             st.html(f'<div class="shelf-nav-group">{escape(group)}</div>')
             for destination in pages:
-                st.button(destination, key=f"sidebar_nav_{PAGES.index(destination)}",
+                label = f"Notifications ({unread})" if destination == "Notifications" and unread else destination
+                st.button(label, key=f"sidebar_nav_{PAGES.index(destination)}",
                           icon=f":material/{ICONS[destination]}:",
                           type="primary" if page == destination else "secondary",
                           width="stretch", on_click=navigate, args=(destination,))
@@ -84,6 +88,12 @@ def hero(stats):
     svg = (ROOT / "assets/shelf-illustration.svg").read_bytes()
     image = base64.b64encode(svg).decode("ascii")
     average = f'{stats["average"]:.0%}' if stats["average"] is not None else "—"
+    if not st.session_state.get("interface_motion", True):
+        st.html(f'<section class="shelf-hero"><div><span class="hero-tag">SMARTSHELF WORKSPACE</span>'
+                f'<h2>See what’s fresh.<br>Know what to do next.</h2>'
+                f'<p>{stats["total"]} saved scans · {escape(average)} average freshness confidence</p>'
+                f'</div><img alt="" src="data:image/svg+xml;base64,{image}"></section>')
+        return
     light_rays_hero(
         total_scans=stats["total"],
         average_confidence=average,
@@ -100,7 +110,9 @@ def kpis(stats):
               ("Avg. confidence", f'{stats["average"]:.1%}' if stats["average"] is not None else "—", "#e4a43b"))
     for column, (label, value, color) in zip(st.columns(4), values):
         with column:
-            st.html(f'<div class="shelf-kpi"><div class="kpi-label"><i class="shelf-dot" style="--dot:{color}"></i>{label}</div><div class="kpi-value">{value}</div></div>')
+            number = (f'<span class="shelf-sr-only">{value}</span><span class="shelf-count" '
+                      f'aria-hidden="true" style="--target:{value}"></span>') if value.isdigit() else value
+            st.html(f'<div class="shelf-kpi"><div class="kpi-label"><i class="shelf-dot" style="--dot:{color}"></i>{label}</div><div class="kpi-value">{number}</div></div>')
 
 
 def empty_state(message):
@@ -131,9 +143,11 @@ def scan_row(scan):
             st.caption("Item confidence" if scan["freshness"] == "unassessed" else "Confidence")
 
 
-def dashboard(scans, dark, stats):
+def dashboard(scans, dark, stats, notifications=()):
     """Show a command-center layout from real workspace records."""
     page_header("Dashboard", "A live view of freshness checks and shelf activity.")
+    name = st.session_state.get("workspace_name", "").strip()
+    st.caption(f"{'Welcome, ' + name + ' · ' if name else 'Welcome · '}{datetime.now().strftime('%A, %B %d, %Y')}")
     hero(stats)
 
     st.html('<div class="shelf-section-heading"><div><span>QUICK ACTIONS</span>'
@@ -162,6 +176,12 @@ def dashboard(scans, dark, stats):
     st.html('<div class="shelf-section-heading shelf-data-heading"><div><span>WORKSPACE OVERVIEW</span>'
             '<h2>What your scans show</h2></div><small>Counts and confidence from saved predictions</small></div>')
     kpis(stats)
+    assessed = sum(s["freshness"] != "unassessed" for s in scans)
+    slightly = sum(s["freshness"] == "slightly_spoiled" for s in scans)
+    a, b = st.columns(2)
+    a.metric("Slightly spoiled", slightly)
+    b.metric("Freshness rate", f'{stats["fresh"] / assessed:.1%}' if assessed else "—",
+             help="Fresh classifications divided by scans with a freshness assessment.")
 
     overview, recent = st.columns([1.2, 0.8], gap="large")
     with overview:
@@ -191,6 +211,15 @@ def dashboard(scans, dark, stats):
             st.write("Review spoiled detections and handling guidance to identify where earlier inspection may help.")
             st.button("Explore insights", icon=":material/arrow_forward:",
                       on_click=navigate, args=("Food Waste Insights",))
+        with st.container(border=True):
+            st.markdown("#### Recent notifications")
+            if notifications:
+                for note in notifications[:3]:
+                    st.caption(display_time(note["created_at"]))
+                    st.write(note["message"])
+                st.button("Open notifications", on_click=navigate, args=("Notifications",))
+            else:
+                st.caption("No notifications yet.")
 
 
 def prediction_explanation(freshness, fruit):
@@ -201,12 +230,20 @@ def prediction_explanation(freshness, fruit):
             'These scores describe model confidence, not a food safety assessment.')
 
 
-def result_panel(freshness, fruit, dark):
+def result_panel(freshness, fruit, dark, preview=None):
     """Render the current scan result, explanation and downloadable report."""
     with st.container(border=True):
         st.caption("MODEL RESULT")
-        st.subheader(display_label(fruit["label"]))
-        st.caption(f'Fruit confidence · {fruit["confidence"]:.1%}')
+        image_col, result_col = st.columns([1, 2], vertical_alignment="center")
+        if preview is not None:
+            image_col.image(preview, caption="Scanned image", width="stretch")
+        confidence = max(0.0, min(1.0, float(freshness["confidence"])))
+        with result_col:
+            st.subheader(display_label(fruit["label"]))
+            st.caption(f'Fruit confidence · {fruit["confidence"]:.1%}')
+            st.html(f'<div class="shelf-confidence-ring" style="--score:{confidence * 100:.3f}%" '
+                    f'role="img" aria-label="Freshness confidence {confidence:.1%}">'
+                    f'<span>{confidence:.0%}</span></div>')
         badge(freshness["label"])
         st.markdown(f'**Freshness confidence · {freshness["confidence"]:.1%}**')
         st.progress(freshness["confidence"])
@@ -217,6 +254,8 @@ def result_panel(freshness, fruit, dark):
         st.altair_chart(prediction_chart(freshness["top_predictions"], dark), use_container_width=True)
         st.markdown("#### Recommended action")
         st.info(get_storage_recommendation(freshness["label"]))
+        st.write(fruit_storage_tip(fruit["label"]))
+        st.caption("Image based predictions are estimates, not food-safety certification. Inspect the fruit before use.")
         report = {"generated_at": datetime.now(timezone.utc).isoformat(), "fruit": fruit,
                   "freshness": freshness, "recommendation": get_storage_recommendation(freshness["label"]),
                   "disclaimer": "This system provides an AI estimate, not a food-safety guarantee."}
@@ -243,8 +282,8 @@ def detection(dark):
             return
         digest = hashlib.sha256(content).hexdigest()
         left, right = st.columns([1, 1], gap="large")
-        with left:
-            st.image(preview, caption="Image preview", use_container_width=True)
+        with left, st.container(key="scanner_preview"):
+            st.image(preview, caption="Image preview", width="stretch")
         with right:
             if st.button("Analyze Freshness", type="primary"):
                 with st.spinner("Analyzing fruit and freshness…"):
@@ -257,7 +296,7 @@ def detection(dark):
                         st.error(f"Analysis could not complete: {exc}")
     last = st.session_state.get("last_scan")
     if last and last[0] == digest:
-        result_panel(last[1], last[2], dark)
+        result_panel(last[1], last[2], dark, preview)
 
 
 def history_page(scans):
@@ -305,6 +344,15 @@ def analytics_page(scans, dark, stats):
     if frame.empty:
         empty_state("Run a scan to generate analytics.")
         return
+    assessed = frame[frame["freshness"] != "unassessed"]
+    spoiled = int((assessed["freshness"] == "spoiled").sum())
+    st.metric("Spoilage classification rate", f"{spoiled / len(assessed):.1%}" if len(assessed) else "—",
+              help="Spoiled predictions divided by freshness assessments.")
+    daily = frame.assign(day=frame["created_at"].dt.floor("D")).groupby("day").size().rename("Scans")
+    st.markdown("#### Daily scan activity")
+    st.line_chart(daily)
+    st.download_button("Export analytics records", frame.to_csv(index=False),
+                       "smartshelf-analytics.csv", "text/csv")
     left, right = st.columns(2)
     with left, st.container(border=True):
         st.markdown("#### Freshness classification")
@@ -340,6 +388,8 @@ def insights_page(scans, stats):
         with st.expander(display_label(label), expanded=True):
             st.write(get_storage_recommendation(label))
     st.info("Earlier inspection and appropriate storage can help reduce avoidable waste. Discard fruit with visible mold or signs of unsafe spoilage. A photograph cannot establish food safety.")
+    from ui.workspace_view import waste_log
+    waste_log()
 
 
 def model_page(reports, matrix):
@@ -388,6 +438,12 @@ def settings_page(scans):
     """Explain local storage and offer explicit history management."""
     page_header("Settings", "Manage your workspace appearance and saved scans.")
     st.write("Use the sidebar switches to change appearance and interface motion for this session. System reduced motion preferences are also respected.")
+    def save_name():
+        st.session_state.workspace_name = st.session_state.workspace_name_input
+
+    st.text_input("Workspace display name", value=st.session_state.get("workspace_name", ""),
+                  key="workspace_name_input", max_chars=60, on_change=save_name,
+                  help="Shown on the dashboard for this browser session.")
     with st.container(border=True):
         st.markdown("#### Local scan storage")
         st.write(f"{len(scans)} scans are stored in the project’s SQLite database. Each record includes a small thumbnail, timestamp and model scores.")

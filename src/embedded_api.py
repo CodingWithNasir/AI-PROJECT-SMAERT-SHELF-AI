@@ -1,10 +1,11 @@
 """Run the existing API inside Streamlit Community Cloud."""
 
 from functools import lru_cache
+import asyncio
 from pathlib import Path
 from tempfile import gettempdir
 
-from fastapi.testclient import TestClient
+import httpx
 
 from src.history import DB_OVERRIDE
 
@@ -31,5 +32,9 @@ class SessionApp:
 
 
 def request(session_id, method, path, **kwargs):
-    with TestClient(SessionApp(session_id), raise_server_exceptions=False) as client:
-        return client.request(method, path, **kwargs)
+    async def send():
+        transport = httpx.ASGITransport(app=SessionApp(session_id), raise_app_exceptions=False)
+        async with httpx.AsyncClient(transport=transport, base_url="http://workspace") as client:
+            return await client.request(method, path, **kwargs)
+
+    return asyncio.run(send())

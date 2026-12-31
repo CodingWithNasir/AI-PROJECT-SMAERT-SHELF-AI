@@ -5,6 +5,12 @@
   font-family: var(--st-font, Inter, "Segoe UI", sans-serif);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .light-rays-root {
+    display: none;
+  }
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }

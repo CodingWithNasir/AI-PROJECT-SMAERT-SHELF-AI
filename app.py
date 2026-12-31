@@ -12,17 +12,24 @@ from ui.styles import apply_styles
 def main():
     apply_styles(st.session_state.get("dark_mode", False),
                  st.session_state.get("interface_motion", True))
-    page, dark = views.sidebar()
     try:
         api.get_json("/health")
         scans = api.list_scans()
         stats = api.get_json("/v1/analytics")
+        notifications = api.get_json("/v1/workspace/notifications")
+        page, dark = views.sidebar(sum(not n["is_read"] for n in notifications))
         if page == "Dashboard":
-            views.dashboard(scans, dark, stats)
+            views.dashboard(scans, dark, stats, notifications)
         elif page == "Freshness Detection":
             views.detection(dark)
         elif page == "Scan History":
             views.history_page(scans)
+        elif page == "Smart Inventory":
+            from ui.workspace_view import inventory_page
+            inventory_page()
+        elif page == "Notifications":
+            from ui.workspace_view import notifications_page
+            notifications_page(notifications)
         elif page == "Analytics":
             views.analytics_page(scans, dark, stats)
         elif page == "Food Waste Insights":

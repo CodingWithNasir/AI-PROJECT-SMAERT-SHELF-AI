@@ -661,6 +661,129 @@ textarea,
   }
 }
 
+/* Quiet movement and result details for the existing workspace surfaces. */
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.shelf-count {
+  --count: var(--target);
+  counter-reset: metric var(--count);
+  animation: shelf-count-up 0.7s ease-out both;
+}
+
+.shelf-count::after { content: counter(metric); }
+
+.shelf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes shelf-count-up {
+  from { --count: 0; }
+  to { --count: var(--target); }
+}
+
+[data-testid="stSidebar"] [data-testid="stBaseButton-primary"] {
+  position: relative;
+  animation: shelf-nav-in 0.22s ease-out;
+}
+
+@keyframes shelf-nav-in {
+  from { transform: translateX(-3px); }
+  to { transform: translateX(0); }
+}
+
+@property --ring-fill {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.shelf-confidence-ring {
+  --ring-fill: var(--score);
+  display: grid;
+  width: 82px;
+  height: 82px;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--ring-fill), var(--line) 0);
+  animation: shelf-ring 0.8s ease-out both;
+}
+
+.shelf-confidence-ring span {
+  display: grid;
+  width: 66px;
+  height: 66px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@keyframes shelf-ring {
+  from { --ring-fill: 0%; }
+  to { --ring-fill: var(--score); }
+}
+
+.st-key-scanner_preview {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.st-key-scanner_preview::after {
+  position: absolute;
+  z-index: 2;
+  top: 12%;
+  right: 8%;
+  left: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #34d399, transparent);
+  box-shadow: 0 0 10px #34d39966;
+  pointer-events: none;
+  content: "";
+  animation: shelf-scan-frame 5s ease-in-out infinite;
+}
+
+@keyframes shelf-scan-frame {
+  0%, 100% { transform: translateY(0); opacity: 0; }
+  15%, 85% { opacity: 0.7; }
+  50% { transform: translateY(230px); opacity: 0.7; }
+}
+
+.shelf-mark {
+  animation: shelf-leaf 6s ease-in-out infinite;
+}
+
+@keyframes shelf-leaf {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(3deg); }
+}
+
+[data-testid="stMain"] {
+  background-image: radial-gradient(ellipse at 95% 0%, #10b9810c, transparent 45%),
+                    radial-gradient(ellipse at 0% 90%, #a7f3d012, transparent 40%);
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-testid="stMain"] {
+    animation: shelf-background linear both;
+    animation-timeline: scroll();
+  }
+  @keyframes shelf-background {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 0 80px, 0 -80px; }
+  }
+}
+
 /* Keep native controls and their floating menus in the selected palette. */
 [data-testid="stMain"] [data-baseweb="input"],
 [data-testid="stMain"] [data-baseweb="textarea"],

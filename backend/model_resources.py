@@ -2,6 +2,9 @@
 
 from functools import lru_cache
 from threading import Lock
+import logging
+
+from fastapi import HTTPException
 
 _load_lock = Lock()
 
@@ -22,9 +25,17 @@ def _catalog():
 
 def scanners():
     with _load_lock:
-        return _scanners()
+        try:
+            return _scanners()
+        except Exception as exc:
+            logging.exception("Could not load the fruit models")
+            raise HTTPException(503, "Fruit models could not be loaded. Check the model files and server logs.") from exc
 
 
 def catalog():
     with _load_lock:
-        return _catalog()
+        try:
+            return _catalog()
+        except Exception as exc:
+            logging.exception("Could not load the catalog model")
+            raise HTTPException(503, "Catalog model could not be loaded. Check the model files and server logs.") from exc

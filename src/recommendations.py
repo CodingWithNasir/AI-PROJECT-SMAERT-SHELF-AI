@@ -8,6 +8,17 @@ RECOMMENDATIONS = {
     "spoiled": "Do not consume; discard or compost; clean the storage area.",
 }
 
+FRUIT_STORAGE = {
+    "apple": "Keep apples cool and separate from sensitive produce as they release ethylene.",
+    "banana": "Keep bananas at room temperature while ripening, away from other produce.",
+    "orange": "Keep oranges in a cool place or refrigerated for longer storage.",
+}
+
+
+def fruit_storage_tip(fruit):
+    """Return general storage guidance for a supported fruit."""
+    return FRUIT_STORAGE.get(fruit, "")
+
 
 def get_confidence_level(confidence):
     """Identify predictions below the configured confidence threshold."""

@@ -5,13 +5,15 @@ from contextvars import ContextVar
 from datetime import datetime, timezone
 from io import BytesIO
 import json
+import os
+from pathlib import Path
 import sqlite3
 
 from PIL import Image, ImageOps
 
 from src.config import ROOT
 
-DB_PATH = ROOT / "data" / "scans.sqlite3"
+DB_PATH = Path(os.environ.get("SMART_SHELF_DB_PATH", ROOT / "data" / "scans.sqlite3"))
 DB_OVERRIDE = ContextVar("smartshelf_db_override", default=None)
 
 
@@ -50,6 +52,10 @@ def save_scan(content, freshness_result, fruit_result):
             VALUES (?, ?, ?, ?, ?, ?, ?)""", (timestamp, fruit_result["label"],
             fruit_result["confidence"], freshness_result["label"], freshness_result["confidence"],
             json.dumps(freshness_result["top_predictions"]), thumbnail))
+        from src.workspace import notify
+        notify(connection, "scan", f"Scan saved: {fruit_result['label']}.")
+        if freshness_result["label"] in ("slightly_spoiled", "spoiled"):
+            notify(connection, "spoilage", f"Inspect scan: {fruit_result['label']} was classified {freshness_result['label'].replace('_', ' ')}.")
         return cursor.lastrowid
 
 

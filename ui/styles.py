@@ -15,8 +15,8 @@ def apply_styles(dark=False, motion=True):
                "--hero-bg:#172e20;--hero-ink:#edf6ef;--hero-muted:#b9cebf;"
                "--hero-card:#203629;--hero-art-bg:radial-gradient(circle at 52% 45%,#28583a 0,#1b402b 55%,#142e20 100%);"
                "--shadow:0 8px 28px #0005;" if dark else
-               "--bg:#f5f8f6;--surface:#ffffff;--soft:#edf4ef;--ink:#17372a;"
-               "--muted:#607468;--line:#dce8df;--accent:#087b50;--accent-strong:#0a8d5e;"
+               "--bg:#f8fafc;--surface:#ffffff;--soft:#ecfdf5;--ink:#0f172a;"
+               "--muted:#64748b;--line:#dce8e4;--accent:#059669;--accent-strong:#064e3b;"
                "--sidebar-bg:#103528;--sidebar-soft:#1b4b36;--sidebar-ink:#e8f3eb;"
                "--sidebar-muted:#a9c4b4;--sidebar-line:#2c5b42;"
                "--hero-bg:#eaf4ed;--hero-ink:#17372a;--hero-muted:#526e5f;"

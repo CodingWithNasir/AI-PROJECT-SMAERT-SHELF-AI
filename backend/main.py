@@ -11,6 +11,7 @@ from backend.schemas import CatalogResponse, FreshnessResponse, ScanRecord
 from backend import model_resources
 from backend.chat_routes import router as chat_router
 from backend.kaggle_routes import router as kaggle_router
+from backend.workspace_routes import router as workspace_router
 from src import history
 from src.analytics import scans_frame, summary
 from src.config import MAX_UPLOAD_BYTES, ROOT
@@ -22,6 +23,7 @@ app = FastAPI(title="SmartShelf AI API", version="1.0.0",
               description="Food identification, fruit freshness, scan history and analytics.")
 app.include_router(chat_router)
 app.include_router(kaggle_router)
+app.include_router(workspace_router)
 
 
 def read_image(file: UploadFile) -> tuple[str, bytes]:
@@ -43,7 +45,7 @@ def serialize_scan(scan: dict) -> dict:
 
 @app.get("/health", tags=["Service"])
 def health():
-    return {"status": "ok", "service": "smartshelf-api"}
+    return {"status": "ok", "service": "smartshelf-api", "workspace_version": 1}
 
 
 @app.post("/v1/predictions/freshness", response_model=FreshnessResponse, tags=["Predictions"])
