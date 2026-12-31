@@ -28,7 +28,9 @@ def apply_styles(dark=False, motion=True):
     air_dark = (":root{--air-base:#101d17;--air-mint:#265d43;--air-sage:#354c35;"
                 "--air-lime:#39492c;--air-ink:#77ba94;--air-leaf:#77ba94;}"
                 if dark else "")
-    st.html(f"<style>:root{{color-scheme:{scheme};{palette}}}{css}{atmosphere}{air_dark}{reduced}</style>")
+    # Markdown places the stylesheet in the app document, including on Cloud.
+    st.markdown(f"<style>:root{{color-scheme:{scheme};{palette}}}{css}{atmosphere}{air_dark}{reduced}</style>",
+                unsafe_allow_html=True)
     script = Path(__file__).with_name("atmosphere.js").read_text(encoding="utf-8")
     st.html(f"<script>window.smartShelfMotionEnabled = {str(bool(motion)).lower()};\n{script}</script>",
             unsafe_allow_javascript=True)
